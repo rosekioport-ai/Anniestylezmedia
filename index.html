@@ -4736,12 +4736,389 @@ body:not(.ie-active) .ie-is-hidden {
   .admin-bento-3col, .admin-bento-2col, .admin-projects-shell, .ap-detail-body { grid-template-columns: 1fr !important; overflow-y: auto !important; }
 }
 
+
+/* ========================================================
+   6 STUDIO UPGRADES (HAIRLINES, WATCH CURSOR, MODAL CTAs,
+   3-STEP START PROJECT MODAL, CLIENT PROOF, LAGOS CLOCK)
+   ======================================================== */
+
+/* UPGRADE 6: SUBTLE STUDIO EDITORIAL VERTICAL HAIRLINES */
+.studio-hairlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.studio-hairlines span {
+  border-left: 1px solid rgba(243, 206, 122, 0.036);
+  height: 100%;
+}
+.studio-hairlines span:last-child {
+  border-right: 1px solid rgba(243, 206, 122, 0.036);
+}
+
+/* UPGRADE 3: FLOATING GOLD "WATCH" CURSOR ON VIDEO TILES */
+#watchCursorPill {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 600;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-200px, -200px, 0) scale(0.85);
+  transition: opacity 0.16s ease, transform 0.08s linear;
+  background: linear-gradient(135deg, #fae29e 0%, #d4a94e 100%);
+  color: #0c0a07;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72), 0 0 18px rgba(243, 206, 122, 0.45);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+#watchCursorPill.visible {
+  opacity: 1;
+}
+@media (pointer: fine) {
+  body:not(.ie-active) .card {
+    cursor: none !important;
+  }
+  body:not(.ie-active) .carousel-shelf.is-dragging .card {
+    cursor: grabbing !important;
+  }
+}
+
+/* UPGRADE 1: VIDEO POPUP ACTION BUTTONS (MAKE AN AD LIKE THIS + COPY LINK) */
+.modal-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+.modal-like-btn {
+  flex: 1;
+  min-width: 165px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fae29e 0%, #d4a94e 100%);
+  color: #0c0a07;
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-align: center;
+}
+.modal-like-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(243, 206, 122, 0.4);
+}
+.modal-copy-btn {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(243, 206, 122, 0.32);
+  color: var(--gold-light);
+  font-size: 11.5px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.modal-copy-btn:hover {
+  background: rgba(243, 206, 122, 0.14);
+  border-color: rgba(243, 206, 122, 0.65);
+}
+
+/* UPGRADE 2 & 5: GUIDED 3-STEP START PROJECT MODAL + CLIENT PROOF MODAL */
+.studio-overlay-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 920;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 5, 5, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 16px;
+}
+.studio-overlay-modal.open {
+  display: flex;
+  animation: silkyCurtain 0.28s ease forwards;
+}
+.intake-card {
+  width: min(640px, 95vw);
+  max-height: 90vh;
+  background: linear-gradient(160deg, rgba(36, 32, 33, 0.96) 0%, rgba(19, 17, 18, 0.98) 100%);
+  border: 1px solid rgba(243, 206, 122, 0.35);
+  border-radius: 22px;
+  padding: 24px 28px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.92), 0 0 36px rgba(243, 206, 122, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #fff;
+  overflow-y: auto;
+}
+.intake-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.intake-pill {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 206, 122, 0.4);
+  color: var(--gold-light);
+  background: rgba(243, 206, 122, 0.08);
+}
+.intake-time-note {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: auto;
+  margin-right: 8px;
+}
+.intake-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.intake-close-btn:hover {
+  background: rgba(243, 206, 122, 0.2);
+  border-color: var(--gold);
+}
+.intake-title {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #ffffff;
+  margin: 0;
+}
+.intake-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 4px 0 0;
+}
+.intake-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.intake-progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.intake-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #fae29e 0%, #d4a94e 100%);
+  transition: width 0.28s ease;
+}
+.intake-step {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+.intake-step.active {
+  display: flex;
+}
+.intake-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 600px) {
+  .intake-grid-2 { grid-template-columns: 1fr; }
+}
+.intake-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.intake-field label {
+  font-size: 11px;
+  color: #d4d4d8;
+}
+.intake-field input, .intake-field textarea {
+  background: rgba(12, 11, 12, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 10px 13px;
+  color: #fff;
+  font-size: 12.5px;
+  outline: none;
+}
+.intake-field input:focus, .intake-field textarea:focus {
+  border-color: var(--gold);
+}
+.intake-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.intake-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e4e4e7;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.intake-chip:hover {
+  border-color: rgba(243, 206, 122, 0.55);
+}
+.intake-chip.active {
+  background: linear-gradient(135deg, #fae29e 0%, #d4a94e 100%);
+  color: #0c0a07;
+  border-color: transparent;
+  font-weight: 400;
+}
+.intake-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+}
+.intake-btn-next {
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #111011;
+  font-size: 12.5px;
+  font-weight: 400;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+.intake-btn-next:hover {
+  background: #fae29e;
+}
+.intake-btn-back {
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #d4d4d8;
+  font-size: 12px;
+  cursor: pointer;
+}
+.intake-summary-box {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(243, 206, 122, 0.22);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 11.5px;
+  color: #d4d4d8;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* CLIENT PROOF MODAL & TRIGGER BUTTON */
+.proof-card-shell {
+  width: min(880px, 95vw);
+  max-height: 86vh;
+  background: linear-gradient(160deg, rgba(34, 30, 31, 0.97) 0%, rgba(17, 15, 16, 0.98) 100%);
+  border: 1px solid rgba(243, 206, 122, 0.35);
+  border-radius: 22px;
+  padding: 22px 26px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.92);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.proof-item-card {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(243, 206, 122, 0.2);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.proof-item-img {
+  width: 100%;
+  max-height: 190px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.proof-item-quote {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #f3f1eb;
+}
+.proof-item-meta {
+  font-size: 10.5px;
+  color: var(--gold-light);
+  margin-top: auto;
+}
+.proof-trigger-pill {
+  background: rgba(243, 206, 122, 0.1);
+  border: 1px solid rgba(243, 206, 122, 0.36);
+  color: var(--gold-light);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.proof-trigger-pill:hover {
+  background: rgba(243, 206, 122, 0.22);
+  color: #fff;
+}
+
 </style>
 
 <script id="portfolio-data">window.__PORTFOLIO_DATA__={"name": "Anniestylez_Media", "mark": "STORY-LED AI VIDEO ADS", "headline": "I turn Brands", "goldHeadline": "", "workIntro": "", "statement": "Story-Led AI Video Creator & Creative Director building commercials for brands and businesses that want buyers to choose them with confidence.", "about": "I take an idea from the first spark to a finished piece of video. I turn real problems into creative stories that make people see themselves, understand the problem, and recognise the brand as the solution. The goal is simple: connect with both problem-aware and solution-aware viewers, then make them want what your brand offers.\n", "email": "annieplans08@gmail.com", "whatsapp": "2348104665457", "contactText": "", "footer": "LET'S GIVE YOU", "footerGold": "AN EXPERIENCE", "footerLabel": "STORY-LED AI VIDEO ADS & CREATIVE DIRECTION", "services": [["Creative Conceptualization", "Turning a brief, product or rough idea into a clear visual concept with a strong creative direction."], ["AI Video Production", "Building original visual sequences and complete videos designed around the story, audience and objective."], ["Video Editing", "Shaping footage, visuals, sound and pacing into a polished final piece that feels deliberate and engaging."], ["AI Commercials & Ads", "Short, memorable advertising videos made to communicate value quickly and leave an impression."], ["Reels & Short Form", "Fast-moving social content built around hooks, retention, clarity and a reason to keep watching."], ["Visual Storytelling", "Creating a visual language that helps ideas, brands and stories connect without overcomplicating the message."], ["Content Production", "End-to-end support for turning a content idea into something ready to publish and share."], ["Creative Direction", "Keeping the visual idea, narrative and final execution aligned from the first frame to the last."]], "projects": [{"kind": "landscape", "title": "Real Estate Campaign", "description": "Spec Ad: NITTY HOMES\n\nThe Problem: House hunting in Lagos is often exhausting, opaque, and full of stress.\n\nThe Story: This campaign walks the viewer through the entire buyer journey, from filtering verified homes and live video viewings to physical inspection, signing a clear agreement, and finally unlocking their new front door.\n\nThe Goal: Make the buyer's frustration feel familiar, then position Nitty Homes as the trusted, stress-free solution.\n\nConcept Development • AI Video Production • Storytelling • Editing • Creative Direction", "video": "https://youtu.be/ea3XJRi3XJU", "thumbnail": "https://drive.google.com/uc?export=view&id=1uwO2fZDtkeuKubHd9i4AtgShRqVO98ql"}, {"kind": "landscape", "title": "Construction Technology", "description": "Spec Ad: QENVORA PROJECTS\n\nThe Problem: Most homeowners wait months for construction to finish before finding out if their home actually feels right.\n\nThe Story: We follow a homeowner from the fear of traditional building plans to walking through a full-scale hologram of their house on the actual land before a single block is laid.\n\nThe Goal: Show buyers that they never have to gamble on their dream home before construction begins.\n\nConcept Development • AI Video Production • Storytelling • Creative Direction • Editing", "video": "https://youtu.be/Fai29Htv648", "thumbnail": "https://drive.google.com/uc?export=view&id=1YNOeZMdReFpZpA4lzeAjhRUahcYEpKcc"}, {"kind": "landscape", "title": "Academic Campaign", "description": "Spec Ad: NORVERIA ACADEMY\n\nThe Problem: Parents want their children ready for a fast-moving AI and tech world without losing wisdom and strong character.\n\nThe Story: Starting with a curious boy exploring his mother's phone, the film shows how a school can channel childhood curiosity into real-world readiness through mentorship, technology, and entrepreneurship seminars.\n\nThe Goal: Show parents a school that gives their child's natural curiosity clear direction.\n\nConcept Development • AI Video Production • Storytelling • Creative Direction • Editing", "video": "https://youtu.be/Q4t5WAO68e8", "thumbnail": "https://drive.google.com/uc?export=view&id=1d-7E--JZUh8UzC5I3bUMMSHxw9t5kiQL"}, {"kind": "landscape", "title": "Brand Unveiling", "description": "Campaign: BRAND UNVEILING\n\nThe Problem: Most brands announce their launch with a static logo or plain flyer that people scroll past in two seconds.\n\nThe Story: A cinematic, story-led reveal built around anticipation, mood, and visual identity so viewers immediately feel the weight and personality of the brand from frame one.\n\nThe Goal: Turn a standard brand announcement into an unforgettable visual experience.\n\nConcept Development • AI Video Production • Storytelling • Creative Direction • Editing", "video": "https://youtu.be/kuLBlKpiIr8", "thumbnail": "https://drive.google.com/uc?export=view&id=1X3nL51kLYj4NMgLw8KXRYM57TdcFIbJ1"}, {"kind": "landscape", "title": "Landscape Project 05", "description": "Add your project description here.", "video": "", "thumbnail": ""}, {"kind": "landscape", "title": "Landscape Project 06", "description": "Add your project description here.", "video": "", "thumbnail": ""}, {"kind": "landscape", "title": "Landscape Project 07", "description": "Add your project description here.", "video": "", "thumbnail": ""}, {"kind": "reel", "title": "Chauffeur Services", "description": "Spec Ad: EXECUTIVE CHAUFFEUR SERVICE\n\nThe Problem: Busy professionals do not just want a car ride; they want reliability, calm, and time back in their day.\n\nThe Story: This vertical campaign contrasts daily traffic stress with the quiet confidence of stepping into a professional, chauffeur-driven experience where every detail is handled.\n\nThe Goal: Position the service as an everyday luxury that gives clients back their peace of mind.\n\nConcept Development • AI Video Production • Creative Direction • Storytelling • Editing", "video": "https://youtube.com/shorts/dmJxexfvfHc?feature=share", "thumbnail": "https://drive.google.com/uc?export=view&id=1ngt2gZVPTD8l5YGabGy5Pt1kNDkWIMUX"}, {"kind": "reel", "title": "Bridal Makeovers", "description": "Spec Ad: LUXURY BRIDAL MAKEOVERS\n\nThe Problem: Every bride shares the same quiet worry before her wedding day: wanting to look breathtaking without feeling like a stranger in her own skin.\n\nThe Story: Moving away from generic makeup transitions, this reel tells an emotional transformation story from quiet pre-wedding anticipation to the unforgettable moment she sees her final bridal glow.\n\nThe Goal: Build deep emotional trust so brides immediately see themselves in the experience.\n\nConcept Development • AI Video Production • Creative Direction • Storytelling • Editing", "video": "https://vimeo.com/1242518139?share=copy&fl=sv&fe=ci", "thumbnail": "https://drive.google.com/uc?export=view&id=1fPa-RtGB7y3ZFzqn3jYHtqKhiFEsOtRt"}, {"kind": "reel", "title": "Wholesale Market Vendor", "description": "Spec Ad: WHOLESALE MARKET VENDOR\n\nThe Problem: Walking through a crowded open-air market under the heat, only to realize prices at stall after stall are inflated and unpredictable.\n\nThe Story: The video opens with the sensory exhaustion of market bargaining: the heat, the noise, the walking, and the frustration of prices doubling between stalls. Just as fatigue sets in, the shopper turns the corner and discovers the one verified wholesale vendor offering direct, transparent pricing on fresh essentials.\n\nThe Goal: Validate the shopper's real frustration first. Instead of generic market shouting, we show buyers that skipping the crowd and heading straight to this vendor is the smartest way to save both time and money.\n\nConcept Development • AI Video Production • Creative Direction • Storytelling • Editing", "video": "https://youtube.com/shorts/7PDpNIgCsm8?feature=share", "thumbnail": "https://drive.google.com/uc?export=view&id=126Fi9IGTwI9kY5EbQqJN0VzV9x5vADkc"}, {"kind": "reel", "title": "Book Promo", "description": "Campaign: THE C.A.R.E. METHOD\n\nThe Problem: Many businesses focus on closing sales while leaving customers with unanswered questions and costly mistakes.\n\nThe Story: Through Tunde’s gaming PC experience, this cinematic ad reveals the cost of missed conversations and the power of educating customers.\n\nThe Goal: Promote The C.A.R.E. Method: A Customer Service & Sales Playbook* by Ademulegun Opeoluwa, a practical guide explaining how to apply the C.A.R.E. Method and answering key questions about delivering better customer service and building lasting trust.\n\nConcept Development • AI Video Production • Creative Direction • Storytelling • Cinematic Editing", "video": "https://youtube.com/shorts/Iqxf8Ev2RMk", "thumbnail": "https://drive.google.com/uc?export=view&id=1kxIAYc-uJkr8OhA8mBCpt9Y66_0oR7Ot"}, {"kind": "reel", "title": "Nike Concept Heels", "description": "Spec Ad: NIKE AIR STILETTO (SPEC CONCEPT)\n\nThe Problem: Women in professional settings are forced to choose between looking sharp in formal high heels and enduring painful, rigid footwear for eight hours straight.\n\nThe Story: Sitting casually at home surrounded by her favorite Nike running shoes, a young professional candidly vents about the dreaded Monday morning boardroom walk, sparking a humorous, heartfelt plea for marathon-level cushioning inside formal stilettos.\n\nThe Goal: Demonstrate Anniestylez Media's ability to turn everyday consumer friction into viral, authentic UGC storytelling, proving that powerful advertising wins when it validates the customer's real pain before introducing a concept.\n\nConcept Development • Creative Direction • Copywriting • AI Video Production • Social Storytelling\n\n(Independent speculative concept by Anniestylez Media. Not an official Nike release.)", "video": "https://youtube.com/shorts/9NCw72sEPX8?si=0IMuHMdb2k1seVJ2", "thumbnail": "https://drive.google.com/uc?export=view&id=1UcJ7p_3GBg2VHpglXWHwhbxFKYNDWROO"}, {"kind": "reel", "title": "Beauty, Hair & Personal Care", "description": "PRIVATE BRAIDING & BEAUTY SERVICE (SIMPLY IFEOLUWA ROYALE)\n\nThe Problem: Women with sensitive scalps face an exhausting compromise: endure tight braiders and week-long headaches, or settle for gentle hands whose styles unravel within forty-eight hours.\n\nThe Story: A candid, sister-to-sister narrative where a relatable client travels to an unassuming neighborhood salon in Ikorodu, discovers elite craftsmanship with zero pain, rigorously tests the results over seven days, and upgrades to effortless private home service.\n\nThe Goal: Position the brand not just as a local hairdresser, but as a premium, pain-free beauty partner who brings luxury hair care and peace of mind straight to your doorstep.\n\nConcept Development • AI Video Production • Creative Direction • Scriptwriting • Storytelling • Video Editing.", "video": "https://youtube.com/shorts/h7JGa6iF79s", "thumbnail": "https://drive.google.com/uc?export=view&id=1H24diNr3u-sfwJcqnno7LaVuiB94NFCB"}, {"kind": "reel", "title": "Fintech & Digital Banking", "description": "Spec Ad: FINTECH & INSTANT PAYMENTS (OPAY NIGERIA)\n\nThe Problem: Professionals suffer endless spinning bank apps and delayed alerts, holding on to traditional banks while believing street rumors about modern digital apps.\n\nThe Story: An office skeptic mocks OPay and brings up the rumors, confident in his traditional bank until his own transfer delays for hours. When a coworker breezes through with hot akara paid for in seconds, the skeptic sneaks into the corner to install OPay on the App Store and gets caught in 4K by his laughing friends.\n\nThe Goal: Disarm banking snobbery with authentic workplace humor and prove that OPay is the reliable everyday payment tool that works without excuses.\n\nConcept Development • Creative Direction • Scriptwriting • AI Video Production • Storytelling • Video Editing.", "video": "https://youtube.com/shorts/7-4pEPubEVE", "thumbnail": "https://drive.google.com/uc?export=view&id=1IoRw1a_Yov5cJO3rxJy3BMn54goiEH9t"}]};</script>
 </head>
 <body>
 <canvas id="goldDustCanvas" aria-hidden="true"></canvas>
+<div class="studio-hairlines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div id="watchCursorPill" aria-hidden="true">&#9654; Watch</div>
 <div class="page">
 
   <!-- TOP HEADER -->
@@ -5082,9 +5459,12 @@ body:not(.ie-active) .ie-is-hidden {
       <article class="who-card">
         <div class="who-top-split">
           <div class="who-top-text">
-            <div class="who-pill">
-              <span class="who-dot"></span>
-              <span>About • Who I Am</span>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <div class="who-pill">
+                <span class="who-dot"></span>
+                <span>About • Who I Am</span>
+              </div>
+              <button type="button" class="proof-trigger-pill" id="contactProofBtn" onclick="openProofModal()">Client Proof &amp; Receipts</button>
             </div>
             
             <h1 class="who-title">
@@ -5193,9 +5573,10 @@ The goal is simple: connect with both problem-aware and solution-aware viewers, 
 
   <!-- FOOTER BAR -->
   <footer class="footer-row">
-    <span>Anniestylez Media • Story-Led AI Video Ads &amp; Creative Direction</span>
-    <span>
-      © 2026 &nbsp;&bull;&nbsp; 
+    <span>Anniestylez Media &bull; Story-Led AI Video Ads &nbsp;&bull;&nbsp; <span id="lagosLiveClock" style="color:var(--gold-light)">Lagos, NG (GMT+1)</span></span>
+    <span style="display:inline-flex;align-items:center;gap:8px">
+      <button type="button" class="proof-trigger-pill" id="footerProofBtn" onclick="openProofModal()">Client Proof</button>
+      <span>&copy; 2026 &bull;</span>
       <button class="admin-lock-btn" id="lockBtn" title="Admin access">🔒 Admin</button>
     </span>
   </footer>
@@ -5236,6 +5617,9 @@ The goal is simple: connect with both problem-aware and solution-aware viewers, 
         </button>
         <button type="button" class="admin-nav-item" data-admin-tab="text" onclick="switchAdminTab('text')">
           <span class="an-dot"></span><span>Site Text &amp; Bio</span>
+        </button>
+        <button type="button" class="admin-nav-item" data-admin-tab="proof" onclick="switchAdminTab('proof')">
+          <span class="an-dot"></span><span>Client Proof</span>
         </button>
         <button type="button" class="admin-nav-item" data-admin-tab="security" onclick="switchAdminTab('security')">
           <span class="an-dot"></span><span>WhatsApp &amp; Security</span>
@@ -5460,6 +5844,21 @@ The goal is simple: connect with both problem-aware and solution-aware viewers, 
         </div>
       </div>
 
+      <!-- TAB 4B: CLIENT PROOF & WHATSAPP RECEIPTS MANAGER -->
+      <div class="admin-tab-pane" id="admin-tab-proof">
+        <div class="admin-watch-topbar">
+          <div>
+            <h4 style="font-size:15px;color:#fff;margin:0">Client Proof &amp; WhatsApp Reaction Receipts</h4>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px">Add real client quotes or paste Google Drive links to WhatsApp reaction screenshots. Click Save Changes to publish live.</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <button type="button" class="editor-btn" onclick="openProofModal()">Preview Popup</button>
+            <button type="button" class="ap-add-btn" onclick="addNewProofItem()">+ Add Client Proof</button>
+          </div>
+        </div>
+        <div id="adminProofEditorList" class="admin-scroll-inner" style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-content:start"></div>
+      </div>
+
       <!-- TAB 5: WHATSAPP & SECURITY (2-COLUMN FULL-SCREEN, ZERO PAGE SCROLL) -->
       <div class="admin-tab-pane" id="admin-tab-security">
         <div class="admin-bento-2col">
@@ -5512,6 +5911,123 @@ The goal is simple: connect with both problem-aware and solution-aware viewers, 
       <span class="modal-eyebrow" id="modalEyebrow">STORY-LED AI CAMPAIGN</span>
       <h3 id="modalTitle">Project</h3>
       <p id="modalDesc">Replace this placeholder with your project video, case study or project description.</p>
+      <div class="modal-cta-row">
+        <button type="button" class="modal-like-btn" id="modalLikeThisBtn">Make an ad like this &rarr;</button>
+        <button type="button" class="modal-copy-btn" id="modalCopyLinkBtn">Copy video link</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- GUIDED 3-STEP START A PROJECT MODAL -->
+<div class="studio-overlay-modal" id="startProjectModal" role="dialog" aria-modal="true" aria-label="Start a project">
+  <div class="intake-card">
+    <div class="intake-top-bar">
+      <span class="intake-pill">Start a project</span>
+      <span class="intake-time-note">Takes about 1 minute</span>
+      <button type="button" class="intake-close-btn" id="closeStartProjectModal" aria-label="Close">&times;</button>
+    </div>
+
+    <div>
+      <h3 class="intake-title">We only take on <span class="gold-text">limited campaigns</span> each month.</h3>
+      <p class="intake-sub">Share a quick snapshot of your brand so we can plan a story-led ad that actually converts.</p>
+    </div>
+
+    <div>
+      <div class="intake-progress-head">
+        <span id="intakeStepCounter">STEP 1 OF 3</span>
+        <span id="intakeStepTitle">About you</span>
+      </div>
+      <div class="intake-progress-track">
+        <div class="intake-progress-fill" id="intakeProgressFill" style="width:33.3%"></div>
+      </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="intake-step active" id="intakeStep1">
+      <div class="intake-grid-2">
+        <div class="intake-field">
+          <label for="spName">Your Name *</label>
+          <input id="spName" type="text" placeholder="e.g. Tunde Adeyemi" oninput="if($('spNameErr'))$('spNameErr').style.display='none'">
+          <span id="spNameErr" style="display:none;font-size:11px;color:#fae29e">Please enter your name so Annie knows who she is chatting with.</span>
+        </div>
+        <div class="intake-field">
+          <label for="spBrand">Brand / Business Name</label>
+          <input id="spBrand" type="text" placeholder="e.g. Nitty Homes">
+        </div>
+      </div>
+      <div class="intake-field">
+        <label>How did you hear about us?</label>
+        <div class="intake-chips" id="spSourceChips">
+          <button type="button" class="intake-chip active" data-val="LinkedIn">LinkedIn</button>
+          <button type="button" class="intake-chip" data-val="WhatsApp">WhatsApp</button>
+          <button type="button" class="intake-chip" data-val="Instagram">Instagram</button>
+          <button type="button" class="intake-chip" data-val="X (Twitter)">X (Twitter)</button>
+          <button type="button" class="intake-chip" data-val="Friend Referral">Friend Referral</button>
+          <button type="button" class="intake-chip" data-val="Other">Other</button>
+        </div>
+      </div>
+      <div class="intake-nav-row" style="justify-content:flex-end">
+        <button type="button" class="intake-btn-next" onclick="goIntakeStep(2)">Continue &rarr;</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="intake-step" id="intakeStep2">
+      <div class="intake-field">
+        <label>What kind of video campaign do you need?</label>
+        <div class="intake-chips" id="spTypeChips">
+          <button type="button" class="intake-chip active" data-val="Story-Led AI Commercial">Story-Led AI Commercial</button>
+          <button type="button" class="intake-chip" data-val="9:16 Social Reel / Short">9:16 Social Reel / Short</button>
+          <button type="button" class="intake-chip" data-val="Full Brand Launch Campaign">Full Brand Launch Campaign</button>
+          <button type="button" class="intake-chip" data-val="Monthly Video Retainer">Monthly Video Retainer</button>
+        </div>
+      </div>
+      <div class="intake-field">
+        <label for="spGoal">What problem does your product solve, or what ad style caught your eye?</label>
+        <textarea id="spGoal" rows="3" placeholder="Tell us briefly what you want buyers to feel and do after watching..."></textarea>
+      </div>
+      <div class="intake-nav-row">
+        <button type="button" class="intake-btn-back" onclick="goIntakeStep(1)">&larr; Back</button>
+        <button type="button" class="intake-btn-next" onclick="goIntakeStep(3)">Continue &rarr;</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="intake-step" id="intakeStep3">
+      <div class="intake-field">
+        <label>When are you looking to launch?</label>
+        <div class="intake-chips" id="spTimelineChips">
+          <button type="button" class="intake-chip active" data-val="As soon as possible">As soon as possible</button>
+          <button type="button" class="intake-chip" data-val="Within 2 weeks">Within 2 weeks</button>
+          <button type="button" class="intake-chip" data-val="This month">This month</button>
+          <button type="button" class="intake-chip" data-val="Exploring options">Exploring options</button>
+        </div>
+      </div>
+      <div class="intake-summary-box" id="spBriefPreview"></div>
+      <div class="intake-nav-row">
+        <button type="button" class="intake-btn-back" onclick="goIntakeStep(2)">&larr; Back</button>
+        <button type="button" class="intake-btn-next" id="spSendWaBtn" style="background:linear-gradient(135deg,#fae29e 0%,#d4a94e 100%)">Send Brief on WhatsApp &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENT PROOF & REACTIONS MODAL -->
+<div class="studio-overlay-modal" id="proofModal" role="dialog" aria-modal="true" aria-label="Client proof and reactions">
+  <div class="proof-card-shell">
+    <div class="intake-top-bar">
+      <span class="intake-pill">Client Proof &amp; Standards</span>
+      <button type="button" class="intake-close-btn" id="closeProofModal" aria-label="Close">&times;</button>
+    </div>
+    <div>
+      <h3 class="intake-title">Why brands choose <span class="gold-text">Anniestylez Media</span></h3>
+      <p class="intake-sub">Real campaign reactions, WhatsApp receipts, and the storytelling principles behind every ad we direct.</p>
+    </div>
+    <div class="proof-grid" id="proofModalGrid"></div>
+    <div class="intake-nav-row" style="justify-content:flex-end;margin-top:0">
+      <button type="button" class="intake-btn-next" onclick="closeProofModal(); openStartProjectModal();">Start a project &rarr;</button>
     </div>
   </div>
 </div>
@@ -6305,6 +6821,7 @@ function loadEditor() {
     </div>
     <div class="ap-detail-stage">${detailCardsHtml}</div>
   `;
+  if (typeof renderAdminProofEditor === 'function') renderAdminProofEditor();
 }
 
 function selectAdminProjectSlot(idx) {
@@ -6345,6 +6862,7 @@ function collect() {
   data.email = $('eEmail').value;
   data.whatsapp = normalizeWhatsappNumber($('eWhatsapp').value);
   data.contactText = $('eContactText').value;
+  if (typeof collectAdminProofs === 'function') collectAdminProofs();
   document.querySelectorAll('[data-project]').forEach(el => {
     let val = el.value.trim();
     const projIdx = +el.dataset.project;
@@ -6503,6 +7021,8 @@ function apply() {
 }
 
 function openProjectModal(x) {
+  window._currentModalProject = x;
+  if ($('modalCopyLinkBtn')) $('modalCopyLinkBtn').textContent = 'Copy video link';
   $('modalTitle').textContent = x.title;
   $('modalDesc').textContent = x.description || '';
   resetActivePlayer();
@@ -7939,7 +8459,7 @@ async function syncLatestCloudData() {
     if (res.ok) {
       const cloudData = await res.json();
       if (cloudData && Array.isArray(cloudData.projects) && cloudData.projects.length) {
-        let hasDiff = (cloudData.projects.length !== data.projects.length) || (cloudData.statement && cloudData.statement !== data.statement) || (cloudData.workIntro && cloudData.workIntro !== data.workIntro) || (cloudData.about && cloudData.about !== data.about) || (cloudData.customLayout && JSON.stringify(cloudData.customLayout) !== JSON.stringify(data.customLayout || {}));
+        let hasDiff = (cloudData.projects.length !== data.projects.length) || (cloudData.statement && cloudData.statement !== data.statement) || (cloudData.workIntro && cloudData.workIntro !== data.workIntro) || (cloudData.about && cloudData.about !== data.about) || (cloudData.customLayout && JSON.stringify(cloudData.customLayout) !== JSON.stringify(data.customLayout || {})) || (Array.isArray(cloudData.proofs) && JSON.stringify(cloudData.proofs) !== JSON.stringify(data.proofs || []));
         cloudData.projects.forEach((cp, idx) => {
           const current = data.projects[idx];
           if (!current || current.title !== cp.title || current.video !== cp.video || current.thumbnail !== cp.thumbnail || current.description !== cp.description) {
@@ -9111,6 +9631,7 @@ function switchAdminTab(tabName) {
     watch: ['Watch Time & Retention', 'Exact seconds external visitors watched each video campaign.'],
     projects: ['Project Videos', 'Select any Landscape or Reel slot on the left to edit its links, thumbnail, and story.'],
     text: ['Site Text & Bio', 'Update your headline, storytelling bio, email, and button labels.'],
+    proof: ['Client Proof & Receipts', 'Upload client quotes and WhatsApp reaction screenshots to show inside your Client Proof popup.'],
     security: ['WhatsApp & Security', 'Manage your WhatsApp lead number and Admin login password.']
   };
   document.querySelectorAll('.admin-nav-item').forEach(btn => {
@@ -9126,6 +9647,338 @@ function switchAdminTab(tabName) {
 
 
 
+
+
+// ==========================================================
+// ALL 6 STUDIO UPGRADES ENGINE
+// ==========================================================
+
+// --- UPGRADE 4: LIVE LAGOS TIME CLOCK ---
+function updateLagosClock() {
+  const el = $('lagosLiveClock');
+  if (!el) return;
+  try {
+    const t = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Africa/Lagos',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true
+    }).format(new Date());
+    el.textContent = `Lagos, NG \u2022 ${t} GMT+1`;
+  } catch (e) {
+    el.textContent = 'Lagos, NG (GMT+1)';
+  }
+}
+updateLagosClock();
+setInterval(updateLagosClock, 15000);
+
+// --- UPGRADE 3: FLOATING GOLD "WATCH" CURSOR ON VIDEO CARDS ---
+(function initWatchCursor() {
+  const pill = $('watchCursorPill');
+  if (!pill || !window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+  let active = false;
+
+  document.addEventListener('mousemove', (e) => {
+    if (typeof ieActive !== 'undefined' && ieActive) {
+      if (active) { pill.classList.remove('visible'); active = false; }
+      return;
+    }
+    const card = e.target.closest('.card');
+    const shelf = document.querySelector('.carousel-shelf');
+    const isDraggingShelf = shelf && shelf.classList.contains('is-dragging');
+    const modalOpen = ($('modal') && $('modal').classList.contains('open')) ||
+                      ($('editor') && $('editor').classList.contains('open')) ||
+                      ($('startProjectModal') && $('startProjectModal').classList.contains('open')) ||
+                      ($('proofModal') && $('proofModal').classList.contains('open'));
+
+    if (card && !isDraggingShelf && !modalOpen) {
+      pill.style.transform = `translate3d(${e.clientX + 14}px, ${e.clientY - 14}px, 0)`;
+      if (!active) {
+        pill.classList.add('visible');
+        active = true;
+      }
+    } else if (active) {
+      pill.classList.remove('visible');
+      active = false;
+    }
+  });
+
+  document.addEventListener('mouseleave', () => {
+    pill.classList.remove('visible');
+    active = false;
+  });
+})();
+
+// --- UPGRADE 1: COPY VIDEO LINK + MAKE AN AD LIKE THIS INSIDE VIDEO POPUP ---
+if ($('modalCopyLinkBtn')) {
+  $('modalCopyLinkBtn').onclick = () => {
+    const p = window._currentModalProject;
+    if (!p || !p.title) return;
+    const slug = p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const base = window.location.origin + window.location.pathname;
+    const url = `${base}?project=${encodeURIComponent(slug)}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => {
+        $('modalCopyLinkBtn').textContent = 'Link copied!';
+        setTimeout(() => { $('modalCopyLinkBtn').textContent = 'Copy video link'; }, 2000);
+      }).catch(() => prompt('Copy this video link:', url));
+    } else {
+      prompt('Copy this video link:', url);
+    }
+  };
+}
+
+if ($('modalLikeThisBtn')) {
+  $('modalLikeThisBtn').onclick = () => {
+    const p = window._currentModalProject;
+    const title = p && p.title ? p.title : '';
+    if (typeof closeProjectModal === 'function') closeProjectModal();
+    openStartProjectModal(title ? `Inspired by "${title}": ` : '');
+  };
+}
+
+// --- UPGRADE 2: GUIDED 3-STEP START A PROJECT POPUP ---
+let spState = {
+  step: 1,
+  source: 'LinkedIn',
+  type: 'Story-Led AI Commercial',
+  timeline: 'As soon as possible'
+};
+
+function openStartProjectModal(prefillGoal) {
+  const m = $('startProjectModal');
+  if (!m) return;
+  if (prefillGoal && $('spGoal')) {
+    $('spGoal').value = prefillGoal;
+  }
+  goIntakeStep(1);
+  m.classList.add('open');
+}
+
+function closeStartProjectModal() {
+  const m = $('startProjectModal');
+  if (m) m.classList.remove('open');
+}
+
+function buildIntakeBriefText() {
+  const name = ($('spName')?.value || '').trim() || 'A brand owner';
+  const brand = ($('spBrand')?.value || '').trim();
+  const goal = ($('spGoal')?.value || '').trim() || 'Looking to create a story-led AI video ad.';
+  const lines = [
+    `Hi Annie! I want to start a video campaign with Anniestylez Media.`,
+    `Name: ${name}${brand ? ' (' + brand + ')' : ''}`,
+    `Found you via: ${spState.source}`,
+    `Campaign Type: ${spState.type}`,
+    `Timeline: ${spState.timeline}`,
+    `Idea / Goal: ${goal}`
+  ];
+  return lines.join('\n');
+}
+
+function goIntakeStep(stepNum) {
+  if (stepNum === 2) {
+    const n = ($('spName')?.value || '').trim();
+    if (!n) {
+      if ($('spName')) $('spName').focus();
+      if ($('spNameErr')) $('spNameErr').style.display = 'block';
+      return;
+    }
+  }
+  spState.step = stepNum;
+  [1, 2, 3].forEach(n => {
+    const el = $('intakeStep' + n);
+    if (el) el.classList.toggle('active', n === stepNum);
+  });
+  const titles = { 1: 'About you', 2: 'Your campaign', 3: 'Timeline & send' };
+  if ($('intakeStepCounter')) $('intakeStepCounter').textContent = `STEP ${stepNum} OF 3`;
+  if ($('intakeStepTitle')) $('intakeStepTitle').textContent = titles[stepNum] || '';
+  if ($('intakeProgressFill')) $('intakeProgressFill').style.width = (stepNum * 33.33) + '%';
+  if (stepNum === 3 && $('spBriefPreview')) {
+    $('spBriefPreview').textContent = buildIntakeBriefText();
+  }
+}
+
+function bindIntakeChipGroup(containerId, key) {
+  const wrap = $(containerId);
+  if (!wrap) return;
+  wrap.querySelectorAll('.intake-chip').forEach(btn => {
+    btn.onclick = () => {
+      wrap.querySelectorAll('.intake-chip').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      spState[key] = btn.getAttribute('data-val') || btn.textContent.trim();
+      if (spState.step === 3 && $('spBriefPreview')) {
+        $('spBriefPreview').textContent = buildIntakeBriefText();
+      }
+    };
+  });
+}
+bindIntakeChipGroup('spSourceChips', 'source');
+bindIntakeChipGroup('spTypeChips', 'type');
+bindIntakeChipGroup('spTimelineChips', 'timeline');
+
+if ($('closeStartProjectModal')) $('closeStartProjectModal').onclick = closeStartProjectModal;
+if ($('startProjectModal')) {
+  $('startProjectModal').addEventListener('click', (e) => {
+    if (e.target === $('startProjectModal')) closeStartProjectModal();
+  });
+}
+
+// Intercept top header "Start a project" button to open the guided 3-step popup
+if ($('topCtaBtn')) {
+  $('topCtaBtn').addEventListener('click', (e) => {
+    if (typeof ieActive !== 'undefined' && ieActive) return;
+    e.preventDefault();
+    openStartProjectModal('');
+  });
+}
+
+// Close new popups cleanly on Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeStartProjectModal();
+    closeProofModal();
+  }
+});
+
+// Deep-link opener: if someone opens ?project=<slug> (from "Copy video link"), open that exact video
+(function openProjectFromUrlParam() {
+  try {
+    const slug = (new URLSearchParams(window.location.search).get('project') || '').trim().toLowerCase();
+    if (!slug || !data || !Array.isArray(data.projects)) return;
+    const match = data.projects.find(p => {
+      if (!p || !p.title) return false;
+      const pSlug = p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      return pSlug === slug;
+    });
+    if (match && typeof openProjectModal === 'function') {
+      setTimeout(() => openProjectModal(match), 250);
+    }
+  } catch (e) {}
+})();
+
+if ($('spSendWaBtn')) {
+  $('spSendWaBtn').onclick = () => {
+    const msg = buildIntakeBriefText();
+    const waNum = ((data && data.whatsapp) ? data.whatsapp : '2348104665457').replace(/\D/g, '');
+    if (typeof recordActionClick === 'function') recordActionClick('brief');
+    const url = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank', 'noopener');
+    closeStartProjectModal();
+  };
+}
+
+// --- UPGRADE 5: CLIENT PROOF & WHATSAPP RECEIPTS POPUP + ADMIN EDITOR ---
+function renderProofModal() {
+  const grid = $('proofModalGrid');
+  if (!grid) return;
+  const list = (data && Array.isArray(data.proofs)) ? data.proofs.filter(p => p && (p.quote || p.image)) : [];
+
+  if (list.length === 0) {
+    const standards = [
+      {
+        tag: 'STORY BEFORE EFFECTS',
+        quote: 'Every commercial opens with the real frustration your buyer already lives with, so they recognize themselves in the first 2 seconds.',
+        author: 'Problem-Aware Creative Direction'
+      },
+      {
+        tag: 'BUILT FOR BUYERS',
+        quote: 'We connect with both problem-aware and solution-aware audiences, showing clearly why your brand is the obvious choice instead of relying on generic hype.',
+        author: 'The Anniestylez Ad Standard'
+      },
+      {
+        tag: 'DIRECT COLLABORATION',
+        quote: 'From concept spark and script to character continuity, pacing, and final sound mix, you work directly with Annie on WhatsApp from start to finish.',
+        author: 'Lagos, Nigeria \u2022 Worldwide Delivery'
+      }
+    ];
+    grid.innerHTML = standards.map(s => `
+      <div class="proof-item-card">
+        <span style="font-size:9.5px;color:var(--gold);letter-spacing:0.1em">${s.tag}</span>
+        <div class="proof-item-quote">${s.quote}</div>
+        <div class="proof-item-meta">${s.author}</div>
+      </div>
+    `).join('');
+    return;
+  }
+
+  grid.innerHTML = list.map(p => {
+    const imgSrc = p.image ? (getDriveImageSources(p.image)[0] || p.image) : '';
+    return `
+      <div class="proof-item-card">
+        ${imgSrc ? `<img class="proof-item-img" src="${esc(imgSrc)}" alt="Client reaction">` : ''}
+        ${p.quote ? `<div class="proof-item-quote">"${esc(p.quote)}"</div>` : ''}
+        <div class="proof-item-meta">${esc(p.client || 'Verified Client')}${p.brand ? ' \u2022 ' + esc(p.brand) : ''}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openProofModal() {
+  renderProofModal();
+  if ($('proofModal')) $('proofModal').classList.add('open');
+}
+
+function closeProofModal() {
+  if ($('proofModal')) $('proofModal').classList.remove('open');
+}
+
+if ($('closeProofModal')) $('closeProofModal').onclick = closeProofModal;
+if ($('proofModal')) {
+  $('proofModal').addEventListener('click', (e) => {
+    if (e.target === $('proofModal')) closeProofModal();
+  });
+}
+
+function renderAdminProofEditor() {
+  const wrap = $('adminProofEditorList');
+  if (!wrap) return;
+  if (!Array.isArray(data.proofs)) data.proofs = [];
+  if (data.proofs.length === 0) {
+    wrap.innerHTML = '<div class="stats-detail-box" style="grid-column:1/-1;text-align:center;padding:28px"><div style="color:#fff;font-size:13px;margin-bottom:6px">No client screenshots or reviews added yet</div><div style="color:var(--text-muted);font-size:11.5px">Click "+ Add Client Proof" above to add a real client quote or WhatsApp reaction screenshot. Until then, visitors see your Anniestylez Media Quality Standards.</div></div>';
+    return;
+  }
+  wrap.innerHTML = data.proofs.map((p, idx) => `
+    <div class="stats-detail-box admin-form-card" style="gap:8px">
+      <div class="admin-box-head" style="margin-bottom:4px">
+        <h4>Proof #${idx + 1}</h4>
+        <button type="button" class="admin-mini-btn danger" style="flex:none;padding:3px 10px" onclick="deleteProofItem(${idx})">Remove</button>
+      </div>
+      <div class="field"><label>Client Name</label><input data-proof-idx="${idx}" data-proof-part="client" value="${esc(p.client || '')}" placeholder="e.g. Sarah O."></div>
+      <div class="field"><label>Brand / Role</label><input data-proof-idx="${idx}" data-proof-part="brand" value="${esc(p.brand || '')}" placeholder="e.g. Founder, Simply Ifeoluwa"></div>
+      <div class="field"><label>Client Quote / Reaction</label><textarea data-proof-idx="${idx}" data-proof-part="quote" rows="2" placeholder="Paste what the client said...">${esc(p.quote || '')}</textarea></div>
+      <div class="field"><label>WhatsApp Screenshot URL (Optional Google Drive link)</label><input data-proof-idx="${idx}" data-proof-part="image" value="${esc(p.image || '')}" placeholder="Optional image link"></div>
+    </div>
+  `).join('');
+}
+
+function collectAdminProofs() {
+  const inputs = document.querySelectorAll('[data-proof-idx]');
+  if (!inputs.length) return;
+  if (!Array.isArray(data.proofs)) data.proofs = [];
+  inputs.forEach(el => {
+    const idx = Number(el.getAttribute('data-proof-idx'));
+    const part = el.getAttribute('data-proof-part');
+    if (!data.proofs[idx]) data.proofs[idx] = { client: '', brand: '', quote: '', image: '' };
+    let v = el.value.trim();
+    if (part === 'image' && v) v = normalizeDriveImage(v);
+    data.proofs[idx][part] = v;
+  });
+}
+
+function addNewProofItem() {
+  collectAdminProofs();
+  if (!Array.isArray(data.proofs)) data.proofs = [];
+  data.proofs.push({ client: '', brand: '', quote: '', image: '' });
+  renderAdminProofEditor();
+}
+
+function deleteProofItem(idx) {
+  collectAdminProofs();
+  if (Array.isArray(data.proofs)) {
+    data.proofs.splice(idx, 1);
+  }
+  renderAdminProofEditor();
+}
 
 </script>
 </body>
