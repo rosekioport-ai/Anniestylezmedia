@@ -3397,6 +3397,131 @@ body:not(.ie-active) .card:hover {
   width: max-content;
   flex-shrink: 0;
 }
+
+/* PLATFORM CREDIBILITY MICRO-STRIP */
+.platform-cred-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 5px 16px;
+  margin: 0 auto 6px;
+  max-width: 820px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(243, 206, 122, 0.14);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.platform-cred-label {
+  color: var(--gold);
+  font-weight: 600;
+}
+.platform-cred-dot {
+  color: rgba(243, 206, 122, 0.35);
+}
+
+/* CONTACT ABOUT / QUICK FAQ SWITCHER (ZERO SCROLL, ZERO ACCORDION) */
+.who-sub-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  padding: 3px;
+}
+.who-sub-btn {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  transition: all 0.2s var(--ease);
+}
+.who-sub-btn.active {
+  background: rgba(243, 206, 122, 0.16);
+  color: var(--gold-light);
+  border: 1px solid rgba(243, 206, 122, 0.35);
+}
+.faq-compact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.faq-compact-item {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.faq-compact-q {
+  font-size: 12px;
+  color: var(--gold-light);
+  font-weight: 600;
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+.faq-compact-a {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* TAILORED WHATSAPP INTENT CHIPS */
+.intent-wa-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.intent-wa-chip {
+  flex: 1 1 auto;
+  text-align: center;
+  font-size: 10.5px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(243, 206, 122, 0.07);
+  border: 1px solid rgba(243, 206, 122, 0.25);
+  color: var(--gold-light);
+  text-decoration: none;
+  transition: all 0.2s var(--ease);
+  white-space: nowrap;
+}
+.intent-wa-chip:hover {
+  background: rgba(243, 206, 122, 0.18);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+.training-wa-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-warm));
+  color: #0b0a08;
+  font-size: 11px;
+  font-weight: 650;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.training-wa-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(243, 206, 122, 0.3);
+}
+@media (max-width: 760px) {
+  .faq-compact-grid { grid-template-columns: 1fr; }
+  .platform-cred-strip { gap: 7px; font-size: 9px; padding: 4px 10px; }
+  .studio-grid.mobile-pane-training .generator-card { display: none !important; }
+  .studio-grid.mobile-pane-training .previews-col { display: flex !important; }
+}
 .s-subtab {
   background: transparent;
   color: var(--text-muted);
@@ -5158,7 +5283,7 @@ body:not(.ie-active) .ie-is-hidden {
         <h1 class="ecs-headline">
           <span id="heroHeadlineMain">I turn Brands</span> <span class="gold-text" id="heroHeadlineGold">into Experiences.</span>
         </h1>
-        <p class="ecs-sub" id="heroWorkIntro">Story-led AI video ads and creative direction that convert.</p>
+        <p class="ecs-sub" id="heroWorkIntro">Pretty ads get views. Story-led AI commercials convert.</p>
       </div>
 
       <div class="ecs-center">
@@ -5178,6 +5303,23 @@ body:not(.ie-active) .ie-is-hidden {
           <button class="carousel-arrow" id="nextTrack" title="Next projects" type="button">&rsaquo;</button>
         </div>
       </div>
+    </div>
+
+    <!-- PLATFORM CREDIBILITY STRIP -->
+    <div class="platform-cred-strip" aria-label="Platforms we build commercials for">
+      <span class="platform-cred-label">Ads Built For</span>
+      <span class="platform-cred-dot">&bull;</span>
+      <span>Instagram Reels</span>
+      <span class="platform-cred-dot">&bull;</span>
+      <span>TikTok</span>
+      <span class="platform-cred-dot">&bull;</span>
+      <span>Meta Ads</span>
+      <span class="platform-cred-dot">&bull;</span>
+      <span>YouTube</span>
+      <span class="platform-cred-dot">&bull;</span>
+      <span>LinkedIn</span>
+      <span class="platform-cred-dot">&bull;</span>
+      <span>X</span>
     </div>
 
     <!-- MAIN CAROUSEL SHELF STAGE (Fills remaining height) -->
@@ -5223,6 +5365,7 @@ body:not(.ie-active) .ie-is-hidden {
       <button type="button" class="m-subtab active" data-ms="brief" onclick="switchMobileStudioPane('brief')">Brief Builder</button>
       <button type="button" class="m-subtab" data-ms="anatomy" onclick="switchMobileStudioPane('anatomy')">The Anatomy</button>
       <button type="button" class="m-subtab" data-ms="roadmap" onclick="switchMobileStudioPane('roadmap')">How We Work</button>
+      <button type="button" class="m-subtab" data-ms="training" onclick="switchMobileStudioPane('training')">Training</button>
     </div>
     <div class="studio-grid mobile-pane-brief" id="studio">
       
@@ -5350,7 +5493,8 @@ body:not(.ie-active) .ie-is-hidden {
       <div class="previews-col">
         <div class="studio-subtabs">
           <button type="button" class="s-subtab active" id="btnTabAnatomy" onclick="switchStudioSubTab('anatomy')">The Anatomy</button>
-          <button type="button" class="s-subtab" id="btnTabRoadmap" onclick="switchStudioSubTab('roadmap')">How We Work (3 Steps)</button>
+          <button type="button" class="s-subtab" id="btnTabRoadmap" onclick="switchStudioSubTab('roadmap')">How We Work</button>
+          <button type="button" class="s-subtab" id="btnTabTraining" onclick="switchStudioSubTab('training')">Training Class</button>
         </div>
 
         <div class="campaign-anatomy-card" id="campaignAnatomyCard">
@@ -5443,6 +5587,51 @@ body:not(.ie-active) .ie-is-hidden {
           </div>
         </div>
 
+        <div class="campaign-anatomy-card subcard-hidden" id="studioTrainingCard">
+          <div class="anatomy-header">
+            <div class="anatomy-badge">
+              <span class="anatomy-dot"></span>
+              <span>LIVE TRAINING &bull; 4-WEEK COHORT</span>
+            </div>
+            <h2 class="anatomy-title">AI Storytelling &amp; <span class="gold-text">Commercial Direction</span></h2>
+            <p class="anatomy-sub">Tools change every month. Storytelling stays with you for life. Learn how to direct cinematic, story-led commercials from your laptop.</p>
+          </div>
+
+          <div class="anatomy-layers">
+            <div class="anatomy-layer">
+              <div class="layer-top">
+                <span class="layer-num">WEEK 01</span>
+                <span class="layer-tag">STORY FIRST</span>
+              </div>
+              <h3 class="layer-heading">Find the Human Truth &amp; Write Hooks</h3>
+              <p class="layer-desc">Stop making generic AI clips. Learn how to uncover buyer pain points and write 2-second hooks that hold attention.</p>
+            </div>
+
+            <div class="anatomy-layer">
+              <div class="layer-top">
+                <span class="layer-num">WEEKS 02-03</span>
+                <span class="layer-tag">VISUAL CRAFT</span>
+              </div>
+              <h3 class="layer-heading">Lock Characters, Worlds &amp; Directing</h3>
+              <p class="layer-desc">Master character consistency, scene continuity, pacing, and sound-led storytelling without wasting credits.</p>
+            </div>
+
+            <div class="anatomy-layer">
+              <div class="layer-top">
+                <span class="layer-num">WEEK 04</span>
+                <span class="layer-tag">CLIENT READY</span>
+              </div>
+              <h3 class="layer-heading">Build Real Spec Ads &amp; Pitch Brands</h3>
+              <p class="layer-desc">Leave with finished portfolio commercials and the exact outreach strategy to pitch real brands with confidence.</p>
+            </div>
+          </div>
+
+          <div class="anatomy-foot">
+            <span>&#10022; Twice Weekly &bull; Live Cohort</span>
+            <a class="training-wa-cta" id="trainingRegisterWaBtn" href="https://wa.me/2348104665457?text=Hi%20Annie%2C%20I%20saw%20your%204-week%20AI%20Storytelling%20Training%20Class%20on%20your%20portfolio%20and%20I%20would%20love%20enrollment%20details." target="_blank" rel="noopener">Register on WhatsApp &rarr;</a>
+          </div>
+        </div>
+
         </div>
       </div>
     </div>
@@ -5460,9 +5649,9 @@ body:not(.ie-active) .ie-is-hidden {
         <div class="who-top-split">
           <div class="who-top-text">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <div class="who-pill">
-                <span class="who-dot"></span>
-                <span>About • Who I Am</span>
+              <div class="who-sub-switch">
+                <button type="button" class="who-sub-btn active" id="btnWhoAbout" onclick="switchContactLeftView('about')">About Annie</button>
+                <button type="button" class="who-sub-btn" id="btnWhoFaq" onclick="switchContactLeftView('faq')">Quick FAQ</button>
               </div>
               <button type="button" class="proof-trigger-pill" id="contactProofBtn" onclick="openProofModal()">Client Proof &amp; Receipts</button>
             </div>
@@ -5484,17 +5673,40 @@ body:not(.ie-active) .ie-is-hidden {
           </div>
         </div>
 
-        <div class="who-statement" id="cStatement">Story-Led AI Video Creator &amp; Creative Director building commercials for brands and businesses that want buyers to choose them with confidence.</div>
+        <div id="contactAboutView">
+          <div class="who-statement" id="cStatement">Story-Led AI Video Creator &amp; Creative Director building commercials for brands and businesses that want buyers to choose them with confidence.</div>
 
-        <div class="who-body" id="cAbout">I take an idea from the first spark to a finished piece of video. I turn real problems into creative stories that make people see themselves, understand the problem, and recognise the brand as the solution.
+          <div class="who-body" id="cAbout">I take an idea from the first spark to a finished piece of video. I turn real problems into creative stories that make people see themselves, understand the problem, and recognise the brand as the solution.
 
 The goal is simple: connect with both problem-aware and solution-aware viewers, then make them want what your brand offers.</div>
 
-        <div class="who-pillars">
-          <span class="pillar-pill">✦ Concept to Final Delivery</span>
-          <span class="pillar-pill">✦ Problem-Aware Storytelling</span>
-          <span class="pillar-pill">✦ High-Retention Visuals</span>
-          <span class="pillar-pill">✦ Scroll-Stopping Cuts</span>
+          <div class="who-pillars">
+            <span class="pillar-pill">✦ Concept to Final Delivery</span>
+            <span class="pillar-pill">✦ Problem-Aware Storytelling</span>
+            <span class="pillar-pill">✦ High-Retention Visuals</span>
+            <span class="pillar-pill">✦ Scroll-Stopping Cuts</span>
+          </div>
+        </div>
+
+        <div id="contactFaqView" style="display:none">
+          <div class="faq-compact-grid">
+            <div class="faq-compact-item">
+              <div class="faq-compact-q">Who is this built for?</div>
+              <div class="faq-compact-a">Founders, consumer brands, and modern businesses that want story-led commercials engineered to convert buyers, not empty views.</div>
+            </div>
+            <div class="faq-compact-item">
+              <div class="faq-compact-q">How fast is turnaround?</div>
+              <div class="faq-compact-a">Single hero commercials deliver in 2 to 4 days. Full multi-video brand campaigns deliver in 5 to 8 days.</div>
+            </div>
+            <div class="faq-compact-item">
+              <div class="faq-compact-q">Do you work with brands outside Lagos?</div>
+              <div class="faq-compact-a">Yes. Every campaign is produced 100% remotely for clients across Nigeria, the UK, the US, and worldwide.</div>
+            </div>
+            <div class="faq-compact-item">
+              <div class="faq-compact-q">What happens after I message you?</div>
+              <div class="faq-compact-a">We align on your buyer's real problem, lock a sharp story hook, and approve the creative plan before production begins.</div>
+            </div>
+          </div>
         </div>
       </article>
 
@@ -5560,6 +5772,12 @@ The goal is simple: connect with both problem-aware and solution-aware viewers, 
             </div>
             <span class="channel-badge" style="color:var(--text-muted)">GMT+1</span>
           </div>
+        </div>
+
+        <div class="intent-wa-row" aria-label="Quick WhatsApp topics">
+          <a class="intent-wa-chip" id="waIntentAd" href="https://wa.me/2348104665457?text=Hi%20Annie%2C%20I%20would%20like%20to%20book%20a%20story-led%20commercial%20for%20my%20brand." target="_blank" rel="noopener">Book a Commercial</a>
+          <a class="intent-wa-chip" id="waIntentClass" href="https://wa.me/2348104665457?text=Hi%20Annie%2C%20I%20would%20like%20details%20on%20your%20AI%20Storytelling%20Training%20Class." target="_blank" rel="noopener">Join Training Class</a>
+          <a class="intent-wa-chip" id="waIntentSpeak" href="https://wa.me/2348104665457?text=Hi%20Annie%2C%20I%20would%20like%20to%20invite%20you%20for%20a%20speaking%20session%20or%20brand%20workshop." target="_blank" rel="noopener">Speaking / Workshop</a>
         </div>
 
         <a class="contact-direct-btn" id="cMainBtn" href="https://wa.me/2348104665457?text=Hi%20Annie%2C%20I%20watched%20your%20video%20portfolio%20and%20I%20would%20love%20to%20discuss%20an%20AI%20video%20project." target="_blank" rel="noopener">
@@ -6904,7 +7122,11 @@ function apply() {
   // Update Hero Statement in The Experience
   if ($('heroHeadlineMain')) $('heroHeadlineMain').textContent = data.headline || 'I turn Brands';
   if ($('heroHeadlineGold')) $('heroHeadlineGold').textContent = data.goldHeadline || 'into Experiences.';
-  if ($('heroWorkIntro')) $('heroWorkIntro').textContent = data.workIntro || 'Story-led AI video ads and creative direction that convert.';
+  if ($('heroWorkIntro')) $('heroWorkIntro').textContent = data.workIntro || 'Pretty ads get views. Story-led AI commercials convert.';
+  if ($('trainingRegisterWaBtn')) $('trainingRegisterWaBtn').href = `https://wa.me/${waNum}?text=${encodeURIComponent("Hi Annie, I saw your 4-week AI Storytelling Training Class on your portfolio and I would love enrollment details.")}`;
+  if ($('waIntentAd')) $('waIntentAd').href = `https://wa.me/${waNum}?text=${encodeURIComponent("Hi Annie, I would like to book a story-led commercial for my brand.")}`;
+  if ($('waIntentClass')) $('waIntentClass').href = `https://wa.me/${waNum}?text=${encodeURIComponent("Hi Annie, I would like details on your AI Storytelling Training Class.")}`;
+  if ($('waIntentSpeak')) $('waIntentSpeak').href = `https://wa.me/${waNum}?text=${encodeURIComponent("Hi Annie, I would like to invite you for a speaking session or brand workshop.")}`;
 
   // Ensure DOM has enough hidden Reel slots for any extra Reels (Reel 16+)
   const rGridDom = document.getElementById('reelGrid');
@@ -8715,24 +8937,34 @@ if (typeof startAttentionTracking === 'function') startAttentionTracking();
   loop();
 })();
 
-// Studio Subtab Switcher (Anatomy vs Roadmap)
+// Studio Subtab Switcher (Anatomy vs Roadmap vs Training)
 function switchStudioSubTab(tab) {
   const anatomyCard = document.getElementById('campaignAnatomyCard');
   const roadmapCard = document.getElementById('studioRoadmapCard');
+  const trainingCard = document.getElementById('studioTrainingCard');
   const btnAnatomy = document.getElementById('btnTabAnatomy');
   const btnRoadmap = document.getElementById('btnTabRoadmap');
+  const btnTraining = document.getElementById('btnTabTraining');
 
-  if (tab === 'roadmap') {
-    if (anatomyCard) anatomyCard.classList.add('subcard-hidden');
-    if (roadmapCard) roadmapCard.classList.remove('subcard-hidden');
-    if (btnAnatomy) btnAnatomy.classList.remove('active');
-    if (btnRoadmap) btnRoadmap.classList.add('active');
-  } else {
-    if (anatomyCard) anatomyCard.classList.remove('subcard-hidden');
-    if (roadmapCard) roadmapCard.classList.add('subcard-hidden');
-    if (btnAnatomy) btnAnatomy.classList.add('active');
-    if (btnRoadmap) btnRoadmap.classList.remove('active');
-  }
+  if (anatomyCard) anatomyCard.classList.toggle('subcard-hidden', tab !== 'anatomy');
+  if (roadmapCard) roadmapCard.classList.toggle('subcard-hidden', tab !== 'roadmap');
+  if (trainingCard) trainingCard.classList.toggle('subcard-hidden', tab !== 'training');
+  if (btnAnatomy) btnAnatomy.classList.toggle('active', tab === 'anatomy');
+  if (btnRoadmap) btnRoadmap.classList.toggle('active', tab === 'roadmap');
+  if (btnTraining) btnTraining.classList.toggle('active', tab === 'training');
+}
+
+// Contact Left Card Switcher (About Annie vs Quick FAQ)
+function switchContactLeftView(view) {
+  const aboutEl = document.getElementById('contactAboutView');
+  const faqEl = document.getElementById('contactFaqView');
+  const btnAbout = document.getElementById('btnWhoAbout');
+  const btnFaq = document.getElementById('btnWhoFaq');
+  const showFaq = view === 'faq';
+  if (aboutEl) aboutEl.style.display = showFaq ? 'none' : '';
+  if (faqEl) faqEl.style.display = showFaq ? '' : 'none';
+  if (btnAbout) btnAbout.classList.toggle('active', !showFaq);
+  if (btnFaq) btnFaq.classList.toggle('active', showFaq);
 }
 
 
@@ -9445,12 +9677,12 @@ window.addEventListener('keydown', (e) => {
 function switchMobileStudioPane(pane) {
   const grid = document.getElementById('studio');
   if (!grid) return;
-  grid.classList.remove('mobile-pane-brief', 'mobile-pane-anatomy', 'mobile-pane-roadmap');
+  grid.classList.remove('mobile-pane-brief', 'mobile-pane-anatomy', 'mobile-pane-roadmap', 'mobile-pane-training');
   grid.classList.add('mobile-pane-' + pane);
   document.querySelectorAll('#mobileStudioTabs .m-subtab').forEach(b => {
     b.classList.toggle('active', b.getAttribute('data-ms') === pane);
   });
-  if (pane === 'anatomy' || pane === 'roadmap') {
+  if (pane === 'anatomy' || pane === 'roadmap' || pane === 'training') {
     if (typeof switchStudioSubTab === 'function') switchStudioSubTab(pane);
   }
 }
