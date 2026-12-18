@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://media.anniestylez.com/">
+<script>
+if (window.location.hostname.endsWith('.pages.dev')) {
+  window.location.replace('https://media.anniestylez.com' + window.location.pathname + window.location.search + window.location.hash);
+}
+</script>
 <title>Anniestylez Media: Story-Led AI Video Ads that Convert</title>
 <meta name="description" content="Anyone can make an ad look polished. We give your buyers a genuine reason to choose you and take action.">
 <meta property="og:type" content="website">
@@ -4080,8 +4086,66 @@ body:not(.ie-active) .ie-is-hidden {
 }
 
 @media (max-width: 900px) {
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
   .page {
     padding: 10px 14px 10px !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .tab-view,
+  .experience-command-strip,
+  .experience-stage,
+  .carousel-shelf {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .experience-stage {
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    padding-top: 6px !important;
+    margin-top: 0 !important;
+  }
+  .carousel-shelf {
+    align-items: flex-start !important;
+    padding-top: 4px !important;
+  }
+  .platform-cred-strip {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 10px !important;
+    font-size: 8.5px !important;
+    letter-spacing: 0.08em !important;
+    padding: 5px 8px !important;
+    gap: 5px !important;
+    margin: 2px 0 8px !important;
+    box-sizing: border-box !important;
+  }
+  .gallery-grid.all-track .card[data-kind="landscape"],
+  .gallery-grid.landscape .card {
+    width: calc(100vw - 32px) !important;
+    min-width: calc(100vw - 32px) !important;
+    max-width: calc(100vw - 32px) !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+  .gallery-grid.all-track .card[data-kind="reel"],
+  .gallery-grid.reel .card {
+    width: 220px !important;
+    min-width: 220px !important;
+    height: 390px !important;
+  }
+  .footer-bar, footer {
+    max-width: 100vw !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
   }
 
   /* Clean 2-part mobile header: Logo + CTA on top, Nav pills neatly underneath */
