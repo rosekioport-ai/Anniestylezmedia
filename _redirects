@@ -4,5 +4,3 @@ http://anniestylezmedia.pages.dev/* https://media.anniestylez.com/:splat 301!
 /experience/ / 301
 /studio/ /studio 301
 /contact/ /contact 301
-/studio /index.html 200
-/contact /index.html 200
