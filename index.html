@@ -5337,7 +5337,7 @@ body:not(.ie-active) .ie-is-hidden {
 
   <!-- TOP HEADER -->
   <header class="header">
-    <a class="brand" href="#experience" onclick="switchTab('experience'); return false;" aria-label="Anniestylez Media">
+    <a class="brand" href="/" onclick="switchTab('experience'); return false;" aria-label="Anniestylez Media">
       <img src="logo.png" alt="Anniestylez Media" class="brand-logo-img">
       <span class="brand-divider" aria-hidden="true"></span>
       <div class="brand-text-block">
@@ -8764,7 +8764,7 @@ document.addEventListener('click', e => {
 });
 
 // TAB NAVIGATION LOGIC (NO-SCROLL TAB SWITCHING)
-function switchTab(tabName) {
+function switchTab(tabName, updateUrl = true) {
   if (tabName === 'projects') tabName = 'experience';
   if (tabName === 'services') tabName = 'studio';
   if (typeof recordTabSwitch === 'function') recordTabSwitch(tabName);
@@ -8793,7 +8793,16 @@ function switchTab(tabName) {
   });
 
   try {
-    history.replaceState(null, '', '#' + tabName);
+    if (window.location.protocol !== 'file:' && updateUrl !== false) {
+      const targetPath = tabName === 'experience' ? '/' : '/' + tabName;
+      const keepSearch = (tabName === 'experience' && window.location.search) ? window.location.search : '';
+      const nextUrl = targetPath + keepSearch;
+      const currentUrl = window.location.pathname + window.location.search + window.location.hash;
+      if (currentUrl !== nextUrl) {
+        if (updateUrl === 'replace') history.replaceState({ tab: tabName }, '', nextUrl);
+        else history.pushState({ tab: tabName }, '', nextUrl);
+      }
+    }
   } catch (e) {}
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -8812,10 +8821,26 @@ document.querySelectorAll('.step[data-step-tab]').forEach(step => {
   });
 });
 
-const initialHash = window.location.hash.replace('#', '').toLowerCase();
-if (['experience', 'projects', 'studio', 'services', 'contact'].includes(initialHash)) {
-  switchTab(initialHash === 'projects' ? 'experience' : (initialHash === 'services' ? 'studio' : initialHash));
+function resolveTabFromUrl() {
+  const pathSeg = (window.location.pathname || '/').replace(/^\/+|\/+$/g, '').toLowerCase();
+  const hashSeg = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+  const mapTab = (seg) => {
+    if (seg === 'projects' || seg === 'experience') return 'experience';
+    if (seg === 'services' || seg === 'studio') return 'studio';
+    if (seg === 'contact') return 'contact';
+    return null;
+  };
+  return mapTab(pathSeg) || mapTab(hashSeg) || 'experience';
 }
+
+const initialTab = resolveTabFromUrl();
+if (initialTab !== 'experience' || ['#experience', '#projects', '#studio', '#services', '#contact'].includes((window.location.hash || '').toLowerCase())) {
+  switchTab(initialTab, 'replace');
+}
+
+window.addEventListener('popstate', () => {
+  switchTab(resolveTabFromUrl(), false);
+});
 
 window.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
